@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quincy's Kitchen - Kahawa West | African Fusion Restaurant</title>
+    <meta name="description" content="Experience Quincy's unique African fusion cuisine in Kahawa West, Nairobi">
+    <meta name="keywords" content="Quincy Maina, African fusion, Nairobi restaurant, Kahawa West, Kenyan cuisine, restaurant in Kahawa">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-orange: #FF6B35;
+            --primary-orange-light: #FF8B5C;
+            --primary-orange-dark: #E55A2B;
+            --accent-purple: #6A4C93;
+            --accent-purple-light: #8B6DB0;
+            --warm-gray: #8C7853;
+            --light-gray: #F5F1E8;
+            --dark-gray: #2D2A24;
+            --off-white: #FDFBF7;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: rgba(253, 251, 247, 0.95);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-orange);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-purple);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .navmenu ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2rem;
+        }
+
+        .navmenu a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .navmenu a:hover,
+        .navmenu a.active {
+            color: var(--primary-orange);
+        }
+
+        .navmenu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-orange);
+            transition: var(--transition);
+        }
+
+        .navmenu a:hover::after,
+        .navmenu a.active::after {
+            width: 100%;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--primary-orange-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-secondary-custom {
+            background-color: transparent;
+            color: var(--accent-purple);
+            border: 2px solid var(--accent-purple);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: var(--accent-purple);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(45, 42, 36, 0.7), rgba(45, 42, 36, 0.7)), 
+                        url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-headline {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-item {
+            text-align: center;
+            color: white;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light-gray);
+        }
+
+        .chef-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .chef-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(106, 76, 147, 0.1));
+            z-index: 1;
+        }
+
+        .chef-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+        }
+
+        .about-content h2 {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content h2 span {
+            color: var(--primary-orange);
+        }
+
+        .about-content p {
+            color: var(--warm-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .chef-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+            margin-top: 2rem;
+            font-style: italic;
+            border-left: 4px solid var(--primary-orange);
+            padding-left: 1.5rem;
+        }
+
+        .chef-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-orange);
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-orange), var(--accent-purple));
+        }
+
+        .section-title p {
+            color: var(--warm-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            color: var(--dark-gray);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-orange);
+            color: white;
+            border-color: var(--primary-orange);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item-image .dish-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--light-gray), #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--medium-gray);
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-title {
+            font-size: 1.3rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-orange);
+            white-space: nowrap;
+        }
+
+        .menu-item-description {
+            color: var(--warm-gray);
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tag {
+            background: var(--accent-purple);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .menu-tag.vegetarian {
+            background: var(--accent-purple-light);
+        }
+
+        .menu-tag.spicy {
+            background: var(--primary-orange);
+        }
+
+        .menu-tag.chef-special {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-purple));
+        }
+
+        .menu-tag.signature {
+            background: var(--warm-gray);
+        }
+
+        .menu-tag.breakfast {
+            background: #FFB347;
+        }
+
+        /* Specials Section */
+        .specials {
+            background: linear-gradient(rgba(45, 42, 36, 0.9), rgba(45, 42, 36, 0.9)), 
+                        url('https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .specials-content {
+            max-width: 600px;
+        }
+
+        .specials h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .specials h2 span {
+            color: var(--primary-orange);
+        }
+
+        .specials p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .specials-list {
+            margin-top: 2rem;
+        }
+
+        .special-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .special-item i {
+            font-size: 2rem;
+            color: var(--primary-orange);
+        }
+
+        .special-item h4 {
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .special-item p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-gray);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--off-white);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            background: white;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-purple));
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            height: 100%;
+        }
+
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon i {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .contact-details h4 {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details a,
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-orange);
+            padding-left: 0.5rem;
+        }
+
+        .opening-hours {
+            margin-top: 2rem;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-bottom a {
+            color: var(--primary-orange);
+            text-decoration: none;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-orange-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+
+            .hero-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navmenu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            .navmenu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .navmenu ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .navmenu li {
+                width: 100%;
+            }
+
+            .navmenu a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid var(--light-gray);
+            }
+
+            .mobile-nav-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .hero-headline {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form,
+            .contact-info {
+                padding: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Quincy's Special Styles */
+        .quincy-highlight {
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-purple);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .kahawa-highlight {
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+
+        .opening-hours-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+
+        .experience-badge {
+            display: inline-block;
+            background: var(--accent-purple);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-left: 1rem;
+        }
+
+        .kahawa-hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(45, 42, 36, 0.7), rgba(45, 42, 36, 0.7)), 
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            position: relative;
+        }
+
+        .kahawa-map {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 300px;
+            background: linear-gradient(135deg, var(--light-gray), #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="#" class="logo">
+                    <i class="bi bi-egg-fried"></i>
+                    <span>Quincy's Kitchen</span>
+                </a>
+
+                <button class="mobile-nav-toggle" id="mobileNavToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <nav class="navmenu" id="navmenu">
+                    <ul>
+                        <li><a href="#hero" class="nav-link active">Home</a></li>
+                        <li><a href="#about" class="nav-link">About Quincy</a></li>
+                        <li><a href="#menu" class="nav-link">Menu</a></li>
+                        <li><a href="#specials" class="nav-link">Specials</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <a href="#contact" class="btn-primary-custom d-none d-md-inline-flex">
+                    <i class="bi bi-telephone"></i> 0787 578 035
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="kahawa-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <div class="location-badge">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            Kahawa West, Nairobi <span class="opening-hours-badge"><i class="bi bi-clock"></i> 6AM - 6PM</span>
+                        </div>
+                        <h1 class="hero-headline">
+                            Your Favorite Neighborhood Eatery in <span class="kahawa-highlight">Kahawa West</span>
+                        </h1>
+                        <p class="hero-text">
+                            Quincy's Kitchen brings authentic African fusion cuisine to the heart of Kahawa West. 
+                            Open from sunrise to sunset (6AM - 6PM), we serve delicious meals for breakfast, lunch, and early dinner.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#menu" class="btn-primary-custom">
+                                View Our Menu <i class="bi bi-menu-button-wide"></i>
+                            </a>
+                            <a href="#contact" class="btn-secondary-custom" style="border-color: white; color: white;">
+                                <i class="bi bi-telephone"></i> Call: 0787 578 035
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="bi bi-sunrise"></i>
+                            <h4>Early Breakfast</h4>
+                            <p>Fresh from 6AM</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-bicycle"></i>
+                            <h4>Free Delivery</h4>
+                            <p>Kahawa West Area</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-people"></i>
+                            <h4>Community Hub</h4>
+                            <p>Kahawa's Meeting Place</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="chef-image">
+                        <div style="height: 500px; background: linear-gradient(135deg, var(--primary-orange), var(--accent-purple)); display: flex; align-items: center; justify-content: center; color: white;">
+                            <div style="text-align: center; padding: 2rem;">
+                                <i class="bi bi-person-badge" style="font-size: 6rem; margin-bottom: 1rem;"></i>
+                                <h3 style="color: white;">Chef Quincy Maina</h3>
+                                <p style="color: rgba(255, 255, 255, 0.9);">Kahawa West Resident & Restaurant Owner</p>
+                                <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin-top: 1rem;">
+                                    <i class="bi bi-house-door"></i> Serving Kahawa West since 2020
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content ps-lg-5">
+                        <h2>Meet Your Neighbor, <span>Quincy Maina</span> <span class="experience-badge">Kahawa Local</span></h2>
+                        <p>As a proud resident of Kahawa West, Chef Quincy understands what our community loves to eat. 
+                           Our restaurant isn't just a business - it's Quincy's home kitchen extended to serve our neighbors.</p>
+                        <p>Living just minutes away from the restaurant means Quincy is always involved in daily operations, 
+                           ensuring every dish meets his high standards and reflects the flavors our Kahawa West community enjoys.</p>
+                        <p>We specialize in serving working professionals, students from nearby institutions, and families 
+                           looking for quality meals from 6AM to 6PM daily.</p>
+                        
+                        <div class="chef-quote">
+                            "In Kahawa West, we're not just customers and a restaurant - we're neighbors. 
+                            I cook the food I'd serve to my own family, because in many ways, you are family."
+                        </div>
+                        <div class="chef-signature">
+                            - Quincy Maina, Kahawa West Resident
+                        </div>
+
+                        <div class="kahawa-map">
+                            <div style="text-align: center; padding: 2rem;">
+                                <i class="bi bi-geo-alt" style="font-size: 4rem; color: var(--accent-purple); margin-bottom: 1rem;"></i>
+                                <h4 style="color: var(--dark-gray);">Located in Kahawa West</h4>
+                                <p style="color: var(--warm-gray);">Near Kahawa West Market</p>
+                                <p style="color: var(--medium-gray); font-size: 0.9rem;">
+                                    Easy access from Kenyatta University Road
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kahawa West's Favorite Menu</h2>
+                <p>Specializing in breakfast, lunch, and early dinner for our Kahawa community</p>
+            </div>
+
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All Day</button>
+                <button class="category-btn" data-category="breakfast">Breakfast (6AM-11AM)</button>
+                <button class="category-btn" data-category="lunch">Lunch Specials</button>
+                <button class="category-btn" data-category="kahawa">Kahawa Favorites</button>
+                <button class="category-btn" data-category="early-dinner">Early Dinner</button>
+            </div>
+
+            <div class="menu-items">
+                <!-- Breakfast Special -->
+                <div class="menu-item" data-category="breakfast">
+                    <div class="menu-item-image">
+                        <div class="dish-placeholder">
+                            <i class="bi bi-sun" style="color: #FFB347;"></i>
+                        </div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <h3 class="menu-item-title">Kahawa Sunrise Breakfast</h3>
+                                <div class="menu-item-tags">
+                                    <span class="menu-tag breakfast">6AM-11AM</span>
+                                    <span class="menu-tag signature">Local Favorite</span>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">KSh 450</div>
+                        </div>
+                        <p class="menu-item-description">
+                            Two eggs any style, local sausages, fried nduma, grilled tomatoes, and toasted bread. 
+                            Perfect for Kahawa's early risers.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Lunch Special -->
+                <div class="menu-item" data-category="lunch">
+                    <div class="menu-item-image">
+                        <div class="dish-placeholder">
+                            <i class="bi bi-egg-fried"></i>
+                        </div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <h3 class="menu-item-title">Worker's Lunch Special</h3>
+                                <div class="menu-item-tags">
+                                    <span class="menu-tag">Value Meal</span>
+                                    <span class="menu-tag">Quick Service</span>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">KSh 650</div>
+                        </div>
+                        <p class="menu-item-description">
+                            Ugali/rice with your choice of beef stew, chicken, or vegetables, served with a side salad. 
+                            Popular with Kahawa's working professionals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kahawa Favorite -->
+                <div class="menu-item" data-category="kahawa">
+                    <div class="menu-item-image">
+                        <div class="dish-placeholder">
+                            <i class="bi bi-award" style="color: var(--primary-orange);"></i>
+                        </div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <h3 class="menu-item-title">Quincy's Chapo Beans Special</h3>
+                                <div class="menu-item-tags">
+                                    <span class="menu-tag chef-special">#1 Seller</span>
+                                    <span class="menu-tag signature">Kahawa's Choice</span>
+                                </div>
+                            </div>
+                            <div class="menu-item-price">KSh 350</div>
+                        </div>
+                        <p class="menu-item-description">
+                            Freshly made chapatis with slow-cooked beans
